@@ -70,6 +70,8 @@ Holidays.Catalog = {
             { model = 'sk_santa_sleigh',             label = 'Sleigh', far = true, desc = 'Santa\'s sleigh, full size: red and gold, lanterns lit, fairy lights along the rim. Lawns and rooftops; the Sleigh tab gives it reindeer.' },
             { model = 'sk_fire_sleigh',              label = 'Sleigh (fire department)', far = true, desc = 'The sleigh in fire department colors: red and chrome, gold-leaf lettering, beacons, a light bar, a brass bell, ladders and rolled hose. The Sleigh tab gives it reindeer and flashing lights.' },
             { model = 'sk_fire_engine',              label = 'Fire engine on runners', far = true, desc = 'A fire engine built as a sleigh: hood and grille, a windshield with a light bar, an open cab, a pump panel, a hose bed and ladders, on chrome runners. The Sleigh tab gives it reindeer and flashing lights.' },
+            { model = 'sk_ems_sleigh',               label = 'Sleigh (ambulance)', far = true, desc = 'The sleigh in ambulance colors: a red stripe, the Star of Life, beacons, a light bar, orange backboards and oxygen on the back. The Sleigh tab gives it reindeer and flashing lights, in eight colors including pink.' },
+            { model = 'sk_ems_ambulance',            label = 'Ambulance on runners', far = true, desc = 'An ambulance built as a sleigh: hood and grille, an open cab, a patient compartment with corner lights, rear doors and a wreath, on chrome runners. The Sleigh tab gives it reindeer and flashing lights, in eight colors including pink.' },
             { model = 'm23_2_prop_m32_giftbox_small_01a', label = 'Gift box (small)', build = 3095, desc = 'A wrapped gift with a bow, waist high (0.9 m).' },
             { model = 'm23_2_prop_m32_giftbox_med_01a',   label = 'Gift box (medium)', build = 3095, desc = 'A wrapped gift, chest high (1.2 m).' },
             { model = 'm23_2_prop_m32_giftbox_lar_01a',   label = 'Gift box (large)', build = 3095, desc = 'A big stack of wrapped gifts, 2.5 m across and taller than a person.' },
@@ -514,7 +516,21 @@ for name, h in pairs(Holidays.Catalog) do
             end
         end
     end
-    for _, p in ipairs(h.props or {}) do props[#props + 1] = p end
+    for _, p in ipairs(h.props or {}) do
+        props[#props + 1] = p
+        -- An ambulance style's other colors follow its white one. The Sleigh
+        -- tab places them (the Props tab lists only the white one); they are
+        -- in the catalog so the server takes them like any prop.
+        local style = Sleigh and Sleigh.StyleOf(p.model)
+        if style and Sleigh.Colored[style] and Sleigh.ColorOf(p.model) == 'white' then
+            for _, color in ipairs(Sleigh.Colors) do
+                if color ~= 'white' then
+                    props[#props + 1] = { model = Sleigh.ModelFor(style, color), label = ('%s, %s'):format(p.label, color),
+                        far = p.far, desc = p.desc, variant = true }
+                end
+            end
+        end
+    end
     -- Every holiday has the four firework launchers (shared/fireworks.lua);
     -- the Fireworks tab places them. A firework prop already in the list
     -- (Firework (box) under Independence Day) is that launcher.

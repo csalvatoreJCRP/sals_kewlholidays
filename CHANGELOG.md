@@ -1,5 +1,47 @@
 # Changelog
 
+## [1.7.0] - 2026-12-09
+
+### Added
+
+- **Two ambulance sleighs, in eight colors.** The Sleigh tab has two new
+  styles next to the fire ones: the **Ambulance sleigh** (Santa's sleigh in
+  ambulance colors: a stripe, the Star of Life, beacons, a light bar, orange
+  backboards and oxygen on the back) and the **Ambulance** (an ambulance on
+  runners: hood and grille, an open cab, a patient compartment with corner
+  lights, rear doors with a wreath). Each comes in **white, pink, red,
+  orange, yellow, green, blue or black**; pick the **Color** under the
+  style. Both are also in the Props tab (white), with a picture.
+- Their lights flash red and white (amber at the ambulance's back); on a
+  ride the driver has **G** for the lights and **J** for the siren, the
+  same keys as the fire sleighs. New settings under **Ambulance sleighs**:
+  who may place them (EMS crews: ACE `holiday.emssleigh`, jobs),
+  lights, siren and the siren sound.
+- **Vehicle key script** setting (Settings > Sleigh), with **Custom key
+  script: give / take back** for a script not on the list.
+
+### Fixed
+
+- **Riding a sleigh no longer asks for keys or a hotwire.** On a server
+  with a vehicle key script, the rider sat in the hidden vehicle under the
+  sleigh with a dead engine and a hotwire prompt. The rider is now given its
+  key before they sit down (16 key scripts are found by themselves; with
+  none of them, the common qb key event is sent), the key is taken back when
+  the ride ends, and while a player drives a sleigh their game keeps its
+  engine running and never marks it for hotwiring.
+- The Sleigh tab's style buttons showed their raw names
+  (`sl_style_fire`) instead of "Fire department sleigh" and "Fire engine".
+
+### Changed
+
+- Each ride vehicle has a plate of its own (`SLEIGH01` to `SLEIGH99`, was
+  `SLEIGH` for all), so a rider's key fits only their own sleigh.
+- The siren key's name in the game's key settings is now "Emergency sleigh:
+  siren on or off" (the binding itself is unchanged).
+- New streamed files: `stream/sk_ems_sleigh*.ydr`, `stream/sk_ems_ambulance*.ydr`
+  (16 models, about 9 MB), `stream/sk_sleigh_ems.ytyp`,
+  `stream/sk_sleigh_ambulance.ytyp`, and `server/keys.lua`.
+
 ## [1.6.2] - 2026-11-28
 
 ### Fixed

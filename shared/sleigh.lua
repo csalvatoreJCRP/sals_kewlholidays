@@ -44,21 +44,65 @@ Sleigh.OldModel = 'm23_2_prop_m32_sleigh_01a'     -- the game's wrecked sleigh, 
 --           rolled hose and a discharge outlet on the back
 --   engine  a fire engine on runners: hood and grille, a windshield with a
 --           light bar, an open cab, a pump panel, compartments, a hose bed
-Sleigh.Styles = { 'santa', 'fire', 'engine' }
-Sleigh.Models = { santa = Sleigh.Model, fire = 'sk_fire_sleigh', engine = 'sk_fire_engine' }
+-- and (1.7.0) the ambulance service's two, each in eight colors:
+--   ems        the same sleigh in an ambulance's livery: a stripe, the Star
+--              of Life, beacons, a light bar, backboards, oxygen on the back
+--   ambulance  an ambulance on runners: the fire engine's hood and open cab,
+--              a patient compartment behind the seat with corner lights
+Sleigh.Styles = { 'santa', 'fire', 'engine', 'ems', 'ambulance' }
+Sleigh.Models = { santa = Sleigh.Model, fire = 'sk_fire_sleigh', engine = 'sk_fire_engine',
+    ems = 'sk_ems_sleigh', ambulance = 'sk_ems_ambulance' }
 
-local styleOf = {}
+-- The colors the ambulance styles come in. A prop cannot be repainted in
+-- the game, so each color is a model of its own: the style's model name for
+-- white, plus _<color> for the others (tools/build-sleigh.py, AMB_ORDER).
+Sleigh.Colors = { 'white', 'pink', 'red', 'orange', 'yellow', 'green', 'blue', 'black' }
+Sleigh.Colored = { ems = true, ambulance = true }
+
+-- The service a style belongs to: whose settings it follows (Config.Sleigh.Fire
+-- or Config.Sleigh.EMS) and who may place it.
+Sleigh.Services = { fire = 'fire', engine = 'fire', ems = 'ems', ambulance = 'ems' }
+
+local styleOf, colorOf = {}, {}
 for style, model in pairs(Sleigh.Models) do styleOf[model] = style end
+for style in pairs(Sleigh.Colored) do
+    for _, color in ipairs(Sleigh.Colors) do
+        local model = color == 'white' and Sleigh.Models[style] or (Sleigh.Models[style] .. '_' .. color)
+        styleOf[model], colorOf[model] = style, color
+    end
+end
 
---- The style of a sleigh model ('santa', 'fire', 'engine'), or nil if the
---- model is not a sleigh.
+--- The style of a sleigh model ('santa', 'fire', 'engine', 'ems',
+--- 'ambulance'), or nil if the model is not a sleigh.
 function Sleigh.StyleOf(model) return styleOf[model] end
 function Sleigh.IsModel(model) return styleOf[model] ~= nil end
+--- The color of an ambulance style's model ('white', 'pink', ...), or nil.
+function Sleigh.ColorOf(model) return colorOf[model] end
 
--- Emergency lights: where the two fire styles flash (sleigh space; the
+--- The model for a style in a color (a style without colors ignores it).
+function Sleigh.ModelFor(style, color)
+    local base = Sleigh.Models[style]
+    if not base or not Sleigh.Colored[style] or not color or color == 'white' then return base end
+    local model = base .. '_' .. tostring(color)
+    return colorOf[model] and model or base
+end
+
+--- The service of a sleigh model ('fire', 'ems'), or nil for Santa's.
+function Sleigh.ServiceOf(model) return Sleigh.Services[styleOf[model] or ''] end
+
+--- The settings table of a sleigh model's service (lights, siren, who may
+--- place it), or nil for Santa's.
+function Sleigh.ServiceConfig(model)
+    local service = Sleigh.ServiceOf(model)
+    if service == 'fire' then return Config.Sleigh.Fire or {} end
+    if service == 'ems' then return Config.Sleigh.EMS or {} end
+    return nil
+end
+
+-- Emergency lights: where the emergency styles flash (sleigh space; the
 -- generator prints these). `a` and `b` are the two sides, which take turns;
--- `white` flashes between them. A model's own lights cannot flash, so
--- client/sleigh.lua draws these.
+-- `white` (and `amber`, the ambulance's rear) flashes between them. A
+-- model's own lights cannot flash, so client/sleigh.lua draws these.
 Sleigh.Emergency = {
     fire = {
         a = { { -0.93, 0.62, 1.385 }, { 0.83, -0.31, 1.43 } },
@@ -69,6 +113,21 @@ Sleigh.Emergency = {
         a = { { -0.80, 0.27, 1.815 }, { 1.60, -0.50, 1.435 } },
         b = { { -0.80, -0.27, 1.815 }, { 1.60, 0.50, 1.435 } },
         white = { { -0.80, 0.0, 1.815 } },
+    },
+    -- The ambulance sleigh has the fire sleigh's beacons and light bar.
+    ems = {
+        a = { { -0.93, 0.62, 1.385 }, { 0.83, -0.31, 1.43 } },
+        b = { { -0.93, -0.62, 1.385 }, { 0.83, 0.31, 1.43 } },
+        white = { { 0.83, 0.0, 1.43 } },
+    },
+    -- The ambulance: the windshield's light bar, the compartment's corner
+    -- lights front and back (crossed: front left with back right), the
+    -- grille lights; white between the front pair, amber between the back.
+    ambulance = {
+        a = { { -0.80, 0.27, 1.815 }, { 0.82, 0.47, 1.935 }, { 1.83, -0.47, 1.935 }, { -1.636, 0.22, 0.995 } },
+        b = { { -0.80, -0.27, 1.815 }, { 0.82, -0.47, 1.935 }, { 1.83, 0.47, 1.935 }, { -1.636, -0.22, 0.995 } },
+        white = { { -0.80, 0.0, 1.815 }, { 0.82, 0.0, 1.935 } },
+        amber = { { 1.83, 0.0, 1.935 } },
     },
 }
 
@@ -141,6 +200,9 @@ Sleigh.Gifts = 'sk_santa_gifts'
 Sleigh.Presents = {
     { model = Sleigh.Gifts, x = 0.0, y = 0.0, z = 0.0, h = 0.0 },
 }
+-- Styles with nowhere to put them: the ambulance's patient compartment is
+-- closed, and the sack would sit inside it unseen.
+Sleigh.NoPresents = { ambulance = true }
 
 --- Where deer `side` (-1 right, 1 left) of pair `pair` stands, in the
 --- sleigh's space. Pair 1 is the one nearest the sleigh.

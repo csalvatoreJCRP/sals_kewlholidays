@@ -503,10 +503,15 @@ you only) and **Ball** (change any of the above). At most two per location.
 
 **Santa's sleigh.** Choose the **Sleigh**: **Santa's sleigh**, the **Fire
 department sleigh** (Santa's sleigh in fire department colors: gold-leaf
-lettering, beacons, a light bar, a brass bell, ladders, rolled hose) or the
+lettering, beacons, a light bar, a brass bell, ladders, rolled hose), the
 **Fire engine** (a fire engine on runners: hood and grille, a windshield
 with a light bar, an open cab, a pump panel, compartments, a hose bed and
-ladders). Then choose the **Reindeer** (2, 4, 6 or 8), their **Coats**
+ladders), the **Ambulance sleigh** (Santa's sleigh in ambulance colors: a
+stripe, the Star of Life, beacons, a light bar, orange backboards, oxygen
+on the back) or the **Ambulance** (an ambulance on runners: hood and
+grille, an open cab, a patient compartment with corner lights, rear doors
+with a wreath). The two ambulance styles come in a **Color**: white, pink,
+red, orange, yellow, green, blue or black. Then choose the **Reindeer** (2, 4, 6 or 8), their **Coats**
 (mixed tan and brown, tan, brown or white), what they do **While parked**
 (standing, grazing, prancing), the **red nose** on the lead reindeer,
 **presents in the back** (Santa's sack, wrapped presents and a teddy bear),
@@ -528,6 +533,12 @@ add this to `server.cfg` with their own identifier:
     add_ace identifier.license:xxxx holiday.firesleigh allow
 
 or a group: `add_ace group.fire holiday.firesleigh allow`.
+
+**Who may place an ambulance sleigh** works the same way, with its own
+settings (**Ambulance sleighs: only EMS crews may place them**, **...ACE**,
+**...jobs**) and its own ACE, `holiday.emssleigh`:
+
+    add_ace group.ems holiday.emssleigh allow
 
 **Fire department sleighs.** The light bar and beacons of the two fire
 styles flash red and white while **Emergency lights flash** is on for that
@@ -557,6 +568,13 @@ Without a hose script the hose is for looks. A fire sleigh needs its
 reindeer for the lights and the hose: one placed from the Props tab gets
 them with **Add reindeer**.
 
+**Ambulance sleighs.** Their light bar, beacons and corner lights flash red
+and white (amber at the back of the ambulance) the same way, with the same
+keys: **G** for the lights and **J** for the siren (the game's wail; another
+siren sound can be set under **Ambulance sleighs: siren sound**). They have
+no hose. The ambulance's patient compartment is closed, so it carries no
+presents. To change a placed sleigh's color, place a new one in that color.
+
 **Riding.** Walk up to a parked sleigh and press **E**. You drive it; the
 reindeer walk, trot, canter and gallop with your speed and the bells jingle
 for everyone nearby. Get out to end the ride, and the sleigh stays where you
@@ -569,6 +587,22 @@ minutes. Under the sleigh is a hidden vehicle (a golf cart by default,
 **Hidden vehicle under a ridden sleigh**) that nobody sees; if you change
 it and the driver ends up off the sleigh's seat, the three **Move the
 sleigh on the vehicle** settings move it.
+
+**Vehicle keys.** On a server whose key script locks every vehicle a player
+has no key for, the rider is given the key to that hidden vehicle before
+they sit in it, and it is taken back when the ride ends, so nobody is asked
+to hotwire a sleigh. **Vehicle key script** (`auto` by default) finds a
+supported key script by itself: wasabi_carlock, qs-vehiclekeys,
+qbx_vehiclekeys, qb-vehiclekeys, Renewed-Vehiclekeys, MrNewbVehicleKeys,
+mk_vehiclekeys, ak47_vehiclekeys, ak47_qb_vehiclekeys, tgiann-hotwire,
+dusa_vehiclekeys, t1ger_keys, vehicles_keys (jaksam), fusion-vehicles,
+okokGarage or cd_garage. With none of them running, the qb key event most
+key scripts listen for is sent. For another key script, choose `custom` and
+fill in **Custom key script: give** (and **take back**) with one of
+`client:<event>`, `server:<event>`, `export:<resource>:<name>` or
+`clientexport:<resource>:<name>`; `server/keys.lua` ships readable. While a
+player drives a sleigh, their game also keeps its engine running, so a key
+script we do not know cannot strand them.
 
 **Santa's flight.** **Santa's flight** in the tab (or `/holiday sleigh fly`)
 sends the sleigh at your location up: it runs, takes off, climbs while it

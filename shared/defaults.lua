@@ -236,6 +236,24 @@ Config.Sleigh = {
         PumpRight   = 0.55,
         PumpRange   = 80.0,        -- the hidden truck exists only while a player is this close
     },
+    -- The two ambulance styles (the sleigh in ambulance colors, and the
+    -- ambulance on runners), each in eight colors: white, pink, red, orange,
+    -- yellow, green, blue, black.
+    EMS = {
+        -- Who may place one. false: anyone who may decorate. true: only EMS
+        -- crews, which are admins, players allowed the ACE below, and players
+        -- in one of the jobs below (on duty, if "Jobs must be on duty" is on).
+        -- An EMS crew member may place and remove their own ambulance sleigh
+        -- even without being a decorator.
+        --   one player:   add_ace identifier.license:xxxx holiday.emssleigh allow
+        --   a group:      add_ace group.ems holiday.emssleigh allow
+        Restricted = false,
+        PlaceAce   = 'holiday.emssleigh',
+        PlaceJobs  = {},       -- e.g. { 'ambulance', 'ems' }
+        Lights     = true,     -- their light bar, beacons and corner lights flash (each sleigh also has its own switch)
+        Siren      = true,     -- on a ride, the driver can run a siren (the same key as the fire sleighs', J by default)
+        SirenSound = 'VEHICLES_HORNS_SIREN_1',   -- the game's wail; any game siren sound name
+    },
     BellVolume     = 0.7,
     BellRange      = 120.0,    -- bells fade out over this distance
     -- Rides: a player walks up to a parked sleigh and presses E.
@@ -253,6 +271,23 @@ Config.Sleigh = {
         -- after this many minutes with nobody near it. 0: never.
         HomeMinutes = 0,
         IdleSeconds = 20,          -- ...or when nobody has been driving it this long
+        -- Vehicle keys. A rider is handed the key to the hidden cart before
+        -- they sit in it, and it is taken back when the ride ends, so a key
+        -- script never asks them to hotwire a sleigh.
+        --   'auto'    whichever supported key script is running (the default)
+        --   a name    wasabi_carlock, qs-vehiclekeys, qbx_vehiclekeys, qb-vehiclekeys,
+        --             Renewed-Vehiclekeys, MrNewbVehicleKeys, mk_vehiclekeys,
+        --             ak47_vehiclekeys, ak47_qb_vehiclekeys, tgiann-hotwire,
+        --             dusa_vehiclekeys, t1ger_keys, vehicles_keys, fusion-vehicles,
+        --             okokGarage, cd_garage
+        --   'custom'  your own calls, below
+        --   'none'    never touch keys
+        KeySystem      = 'auto',
+        -- 'custom' only. Each is one of: client:<event>, server:<event>,
+        -- export:<resource>:<name> (server export) or clientexport:<resource>:<name>.
+        -- They get the player id (server ones), the plate and the model.
+        KeysCustomGive = '',
+        KeysCustomTake = '',
         -- The sleigh places itself on the hidden vehicle from the vehicle's
         -- own driver seat, so the driver sits on the sleigh's seat. These
         -- move it from there (m), for a vehicle where that comes out wrong:
@@ -521,6 +556,12 @@ Schema = {
         { path = 'Sleigh.RedNoseLight',     type = 'bool',   label = 'The red nose casts light' },
         { path = 'Sleigh.Bells',            type = 'bool',   label = 'Sleigh bells', help = 'While a sleigh is ridden or flying.' },
         { path = 'Sleigh.Sparkle',          type = 'bool',   label = 'Sleigh sparkles', help = 'Gold sparkles twinkle around a sleigh you are near, and trail from its runners on a ride.' },
+        { path = 'Sleigh.EMS.Restricted',   type = 'bool',   label = 'Ambulance sleighs: only EMS crews may place them', help = 'Off: anyone who may decorate. On: only admins, players allowed the ACE below and players in the jobs below. They may place and remove their own ambulance sleigh even without being decorators.' },
+        { path = 'Sleigh.EMS.PlaceAce',     type = 'string', label = 'Ambulance sleighs: ACE', help = 'One player: add_ace identifier.license:xxxx holiday.emssleigh allow. A group: add_ace group.ems holiday.emssleigh allow.' },
+        { path = 'Sleigh.EMS.PlaceJobs',    type = 'list',   label = 'Ambulance sleighs: jobs', help = 'Comma-separated job names, for example ambulance, ems. "Jobs must be on duty" under Who may decorate applies.' },
+        { path = 'Sleigh.EMS.Lights',       type = 'bool',   label = 'Ambulance sleighs: emergency lights', help = 'The light bar, beacons and corner lights of the two ambulance sleighs flash. Each sleigh also has its own switch, and its driver can turn them on and off.' },
+        { path = 'Sleigh.EMS.Siren',        type = 'bool',   label = 'Ambulance sleighs: siren', help = "On a ride, the driver of an ambulance sleigh turns a siren on and off (J by default, the same key as the fire sleighs'). Everyone nearby hears it from the sleigh." },
+        { path = 'Sleigh.EMS.SirenSound',   type = 'string', label = 'Ambulance sleighs: siren sound', help = "A game siren sound name. VEHICLES_HORNS_SIREN_1 is the wail; VEHICLES_HORNS_SIREN_2 the yelp; VEHICLES_HORNS_AMBULANCE_WARNING the ambulance's two-tone." },
         { path = 'Sleigh.Fire.Restricted',  type = 'bool',   label = 'Fire sleighs: only fire crews may place them', help = 'Off: anyone who may decorate. On: only admins, players allowed the ACE below and players in the jobs below. They may place and remove their own fire sleigh even without being decorators.' },
         { path = 'Sleigh.Fire.PlaceAce',    type = 'string', label = 'Fire sleighs: ACE', help = 'One player: add_ace identifier.license:xxxx holiday.firesleigh allow. A group: add_ace group.fire holiday.firesleigh allow.' },
         { path = 'Sleigh.Fire.PlaceJobs',   type = 'list',   label = 'Fire sleighs: jobs', help = 'Comma-separated job names, for example fire, lsfd. "Jobs must be on duty" under Who may decorate applies.' },
@@ -540,6 +581,9 @@ Schema = {
         { path = 'Sleigh.Ride.Stay',        type = 'bool',   label = 'A sleigh stays where the rider gets out', help = 'On: the sleigh is parked where the ride ended, and can be ridden again from there. Off: it goes back to where it was placed, as it did before 1.6.0.' },
         { path = 'Sleigh.Ride.HomeMinutes', type = 'int',    label = 'Send a left sleigh back after (minutes, 0 = never)', min = 0, max = 1440, help = 'A sleigh a ride left somewhere goes back to where it was placed after this long with nobody near it.' },
         { path = 'Sleigh.Ride.IdleSeconds', type = 'int',    label = 'A ride ends after nobody drives it for (s)', min = 5, max = 600 },
+        { path = 'Sleigh.Ride.KeySystem',   type = 'select', label = 'Vehicle key script', options = { 'auto', 'wasabi_carlock', 'qs-vehiclekeys', 'qbx_vehiclekeys', 'qb-vehiclekeys', 'Renewed-Vehiclekeys', 'MrNewbVehicleKeys', 'mk_vehiclekeys', 'ak47_vehiclekeys', 'ak47_qb_vehiclekeys', 'tgiann-hotwire', 'dusa_vehiclekeys', 't1ger_keys', 'vehicles_keys', 'fusion-vehicles', 'okokGarage', 'cd_garage', 'custom', 'none' }, help = 'A rider gets the key to the hidden cart before they sit in it, so your key script never asks them to hotwire a sleigh. auto finds a supported key script by itself; with none of them running, the qb key event most scripts listen for is sent. Pick custom for a script not on the list.' },
+        { path = 'Sleigh.Ride.KeysCustomGive', type = 'string', label = 'Custom key script: give', help = 'Only with "custom". One of client:<event>, server:<event>, export:<resource>:<name> (server export) or clientexport:<resource>:<name>. Gets the player id (server ones), the plate and the model.' },
+        { path = 'Sleigh.Ride.KeysCustomTake', type = 'string', label = 'Custom key script: take back', help = 'Only with "custom". The same forms as give. Leave empty to let the rider keep the key to a cart that is deleted anyway.' },
         { path = 'Sleigh.Ride.NudgeX',      type = 'number', label = 'Move the sleigh on the vehicle: left/right (m)', min = -2, max = 2, help = 'The sleigh lines its seat up with the hidden vehicle\'s driver seat by itself. Leave these at 0 unless you changed the vehicle and the driver is off the seat.' },
         { path = 'Sleigh.Ride.NudgeY',      type = 'number', label = 'Move the sleigh on the vehicle: forward/back (m)', min = -3, max = 3 },
         { path = 'Sleigh.Ride.NudgeZ',      type = 'number', label = 'Move the sleigh on the vehicle: up/down (m)', min = -2, max = 2 },

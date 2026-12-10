@@ -5,7 +5,7 @@ lua54 'yes'
 name 'sals_kewlholidays'
 author 'C. Salvatore'
 description "In-game holiday decorating: props, lit inflatables, wreaths, string lights and rope-light figures on any building or on parade floats that drive, spotlights and projectors, Santa's sleigh with real reindeer that players ride and that flies, a New Year's ball drop, synchronized light shows and fireworks displays set to music, countdowns, a season calendar that swaps the decor for you, and every setting edited in game"
-version '1.6.2'
+version '1.7.0'
 
 shared_scripts {
     'shared/defaults.lua',  -- must load first: defines Config (the defaults) and Schema; there is no config.lua
@@ -46,6 +46,7 @@ server_scripts {
     'server/update.lua',    -- version check and self-update from the public repository
     'server/main.lua',
     'server/floats.lua',    -- floats: bindings and the vehicle sweep; uses Access from main
+    'server/keys.lua',      -- vehicle keys for a sleigh ride's hidden cart; must load before sleigh
     'server/sleigh.lua'     -- sleigh rides and Santa's flight; uses Access from main
 }
 
@@ -70,6 +71,8 @@ data_file 'DLC_ITYP_REQUEST' 'stream/sk_inflatables.ytyp'
 data_file 'DLC_ITYP_REQUEST' 'stream/sk_sleigh.ytyp'
 data_file 'DLC_ITYP_REQUEST' 'stream/sk_sleigh_fire.ytyp'      -- the sleigh in fire department colors
 data_file 'DLC_ITYP_REQUEST' 'stream/sk_sleigh_engine.ytyp'    -- the fire engine on runners
+data_file 'DLC_ITYP_REQUEST' 'stream/sk_sleigh_ems.ytyp'       -- the sleigh in ambulance colors, in each of its colors
+data_file 'DLC_ITYP_REQUEST' 'stream/sk_sleigh_ambulance.ytyp' -- the ambulance on runners, in each of its colors
 
 provide 'holiday_decor'
 
@@ -102,6 +105,7 @@ escrow_ignore {
     -- The framework seam, readable so a server with its own framework can
     -- fit it without a support ticket.
     'server/framework.lua',
+    'server/keys.lua',      -- the key script calls, readable for the same reason
 
     '*.md',
     'LICENSE',

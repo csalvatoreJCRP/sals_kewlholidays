@@ -31,6 +31,7 @@
         countdown: { target: '10', open: false },
         sleigh: { pairs: 2, coat: 'mixed', pose: 'stand', nose: true, ride: true, presents: true, lights: true },
         sleighStyle: 'santa',
+        sleighColor: 'white',
         ball: { height: 14, ball: 2.4, seconds: 60, pattern: 'rainbow', palette: null },
         editing: null,
         settings: null, tipsInline: null,
@@ -759,15 +760,24 @@
             segment(labeled(sbox, T('ui_sl_style')), styles, S.sleighStyle, v => { S.sleighStyle = v; render(); }, v => T('sl_style_' + v));
             sbox.appendChild(el('div', 'note', T('sl_style_help_' + S.sleighStyle)));
         }
+        // The ambulance styles come in colors.
+        const colored = (X.sleigh.colored || {})[S.sleighStyle];
+        if (colored) {
+            const colors = X.sleigh.colors || ['white'];
+            if (!colors.includes(S.sleighColor)) S.sleighColor = colors[0];
+            segment(labeled(sbox, T('ui_sl_color')), colors, S.sleighColor, v => { S.sleighColor = v; render(); }, v => T('sl_color_' + v));
+        }
         sleighSettings(sbox, S.sleigh, () => render());
         const row = el('div', 'row');
         const go = el('button', 'btn primary', T('ui_sl_place'));
-        // A fire sleigh has its own rule: fire crews, or every decorator.
-        const fireStyle = S.sleighStyle !== 'santa';
-        go.disabled = fireStyle ? !d.who.fire : !d.who.decorator;
-        if (fireStyle && !d.who.fire) sbox.appendChild(el('div', 'note', T('sleigh_fire_no')));
+        // A fire or ambulance sleigh has its service's own rule: its crews, or every decorator.
+        const service = (X.sleigh.services || {})[S.sleighStyle];
+        const mayPlace = service === 'ems' ? d.who.ems : service === 'fire' ? d.who.fire : d.who.decorator;
+        go.disabled = !mayPlace;
+        if (service && !mayPlace) sbox.appendChild(el('div', 'note', T(service === 'ems' ? 'sleigh_ems_no' : 'sleigh_fire_no')));
         go.title = T('ui_tray_hint_prop');
-        go.addEventListener('click', () => post('placeSleigh', { sleigh: Object.assign({}, S.sleigh), style: S.sleighStyle }));
+        go.addEventListener('click', () => post('placeSleigh', { sleigh: Object.assign({}, S.sleigh), style: S.sleighStyle,
+            color: colored ? S.sleighColor : null }));
         row.appendChild(go);
         sbox.appendChild(row);
         // Santa's flight from this location.
