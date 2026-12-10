@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.7.1] - 2026-12-10
+
+### Fixed
+
+- **"Archetype registration failed" at startup.** The sleigh models (Santa's
+  sleigh and its reindeer, the fire sleigh, the fire engine and all sixteen
+  ambulance sleighs) were registered with the game without saying what kind of
+  model they are. They are now registered as ordinary props, the same way the
+  inflatables always were. Reported on a server where the error was followed
+  by missing textures and MLO trouble. Nothing else changes: no config, no
+  data, and placed sleighs stay where they are.
+
+### Update notes
+
+- This update changes streamed model files. Restart the server, or restart
+  `sals_kewlholidays` and have players reconnect, so everyone loads the
+  corrected files.
+
 ## [1.7.0] - 2026-12-09
 
 ### Added
