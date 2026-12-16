@@ -1,5 +1,25 @@
 # Changelog
 
+## [1.7.2] - 2026-12-16
+
+### Fixed
+
+- **A fire truck appeared on top of a newly placed fire sleigh.** Where a hose
+  script runs (Fusion Fire Hose, z_hose, Smart Hose), a parked fire sleigh
+  stands on a hidden fire truck. That truck was made at the sleigh and left
+  visible and solid for about two and a half seconds while it settled, so it
+  showed up full size and landed on anyone standing there. It is now made out
+  of sight under the ground and moved into place only once it is already
+  see-through and bumps into nothing.
+- **A golf cart appeared in a sleigh when a ride started.** The hidden cart a
+  ridden sleigh sits on was made at the sleigh, so it could be seen for a
+  moment and dropped onto whoever stood there. It is made out of sight the
+  same way now, and set down on its wheels instead of dropped.
+
+### Update notes
+
+- No config or data changes. Restart `sals_kewlholidays` after updating.
+
 ## [1.7.1] - 2026-12-10
 
 ### Fixed

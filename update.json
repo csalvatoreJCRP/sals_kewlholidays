@@ -1,10 +1,11 @@
 {
-  "version": "1.7.1",
-  "published": "2026-12-10",
+  "version": "1.7.2",
+  "published": "2026-12-16",
   "changelog": [
     "IMPORTANT: this version cannot be installed from inside the game with the version you are running. Download it from your Cfx portal, copy it over the old folder (keep your data folder), type refresh, then restart sals_kewlholidays. In-game updates work again from 1.6.1 on.",
-    "**\"Archetype registration failed\" at startup.** The sleigh models (Santa's sleigh and its reindeer, the fire sleigh, the fire engine and all sixteen ambulance sleighs) were registered with the game without saying what kind of model they are. They are now registered as ordinary props, the same way the inflatables always were. Reported on a server where the error was followed by missing textures and MLO trouble. Nothing else changes: no config, no data, and placed sleighs stay where they are.",
-    "This update changes streamed model files. Restart the server, or restart `sals_kewlholidays` and have players reconnect, so everyone loads the corrected files."
+    "**A fire truck appeared on top of a newly placed fire sleigh.** Where a hose script runs (Fusion Fire Hose, z_hose, Smart Hose), a parked fire sleigh stands on a hidden fire truck. That truck was made at the sleigh and left visible and solid for about two and a half seconds while it settled, so it showed up full size and landed on anyone standing there. It is now made out of sight under the ground and moved into place only once it is already see-through and bumps into nothing.",
+    "**A golf cart appeared in a sleigh when a ride started.** The hidden cart a ridden sleigh sits on was made at the sleigh, so it could be seen for a moment and dropped onto whoever stood there. It is made out of sight the same way now, and set down on its wheels instead of dropped.",
+    "No config or data changes. Restart `sals_kewlholidays` after updating."
   ],
   "files": []
 }
