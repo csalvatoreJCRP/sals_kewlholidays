@@ -87,6 +87,8 @@ Locales['en'] = {
     thumbs_progress      = 'Pictures: %{done} of %{count}',
     thumbs_done          = 'Prop pictures done: %{done} saved, %{failed} failed. Restart the resource to see them in the panel.',
     ui_yard              = 'Lit yard pieces',
+    ui_statues           = 'Statues',
+    ui_statues_help      = 'Realistic painted statues as real models: solid, lit by the sun and by their own lamp at night. Each comes in the sizes shown; Page Up and Page Down step through them while you place it.',
     ui_yard_help         = 'Lit figures and stakes for the lawn, drawn in game. They stand where placed and do not inflate. Page Up and Page Down change the size.',
 
     -- Patterns
@@ -108,7 +110,7 @@ Locales['en'] = {
     ui_tall           = 'tall',
     ui_wide           = 'wide',
     ui_hover_hint     = 'Point at anything in a list and it appears in the world where your crosshair is, so you can see what it looks like before placing it.',
-    ui_inflatables_help = 'Lawn blow-ups as real models: solid, lit from inside, you can walk into them. Each comes in the size shown. Place, then aim; scroll rotates.',
+    ui_inflatables_help = 'Lawn blow-ups as real models: solid, lit from inside, you can walk into them. Each comes in the size shown; one that lists several sizes steps through them with Page Up and Page Down while you place it. Place, then aim; scroll rotates.',
     ui_wreaths_help   = 'Hung flat on the wall you aim at, with lights through them. Page Up and Page Down change the size.',
     ui_figures_help   = 'Drawn in rope light, hung flat on a wall. Point at one to see it where your crosshair is.',
     ui_tray_hint_shape = 'Aim where it goes, or at a string of lights to hang it. Left click places (and keeps going while Repeat is on). Scroll rotates. Page Up / Page Down change the size. Arrows fine-tune. Snaps to neighbors; hold Alt to place free. Right click ends. Tab for this tray.',

@@ -263,7 +263,10 @@
         it.appendChild(s.model ? propThumb(s.model) : shapeThumb(s.parts, s.kind));
         const main = el('div', 'main');
         main.appendChild(el('div', 't', s.label));
-        main.appendChild(el('div', 'd', `${s.size.toFixed(1)} m ${s.kind === 'wreath' ? T('ui_wide') : T('ui_tall')}`));
+        // A model that ships in several heights lists them all; Page Up /
+        // Page Down pick one while placing.
+        const sizeText = s.sizes ? s.sizes.map(v => v.toFixed(1)).join(' / ') : s.size.toFixed(1);
+        main.appendChild(el('div', 'd', `${sizeText} m ${s.kind === 'wreath' ? T('ui_wide') : T('ui_tall')}`));
         if (s.desc) it.title = s.desc + (s.model ? '\n' + s.model : '');
         it.appendChild(main);
         const b = el('button', 'btn small primary', T('ui_place'));
@@ -281,8 +284,17 @@
         if ((h.inflatables || []).length) {
             const ibox = section(body, T('ui_tab_inflatables'), T('ui_inflatables_help') + ' ' + T('ui_hover_hint'));
             const list = el('div', 'list');
-            for (const s of h.inflatables) list.appendChild(shapeRow(h, s));
+            for (const s of h.inflatables) if (!s.statue) list.appendChild(shapeRow(h, s));
             ibox.appendChild(list);
+            // Statues (the realistic nativity): models too, but painted and
+            // lit like any prop, so they get a section of their own.
+            const statues = h.inflatables.filter(s => s.statue);
+            if (statues.length) {
+                const sbox = section(body, T('ui_statues'), T('ui_statues_help'));
+                const sl = el('div', 'list');
+                for (const s of statues) sl.appendChild(shapeRow(h, s));
+                sbox.appendChild(sl);
+            }
         }
         if ((h.yard || []).length) {
             const box = section(body, T('ui_yard'), T('ui_yard_help'));

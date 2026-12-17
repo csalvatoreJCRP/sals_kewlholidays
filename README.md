@@ -29,7 +29,13 @@ Free, escrow-protected, no dependencies.
   (strands drip from the run), festoon globes, and flickering candles.
   Bulbs render as a crisp hot core with a faint colored halo, the way real
   ones read from across the street, and cast a subtle tint on the wall.
-- **Inflatables.** Seventy lawn blow-ups that ship as real game models
+- **Nativity scenes.** A realistic set of painted statues (a timber stable
+  with Mary, Joseph and the child in the manger, the Holy Family alone, the
+  three wise men, a shepherd with sheep, an angel, a camel, an ox and a
+  donkey), the same seven as lawn blow-ups, a nativity outlined in lights and
+  five rope-light figures. Every nativity model comes in three sizes; Page Up
+  and Page Down step through them while you place it.
+- **Inflatables.** Seventy-seven lawn blow-ups that ship as real game models
   (`stream/`), one smooth skin each, lit from inside with an emissive
   shader and a light that falls on the ground around them, solid enough
   to bump into: turkey, snowman and snowman family, Santa, Mrs. Claus,
@@ -272,7 +278,7 @@ strings for that moment. The piece is its own decoration: moving or
 removing the string later leaves it where it was hung.
 
 **Inflatables.** The game has no lawn inflatables, so this resource ships
-its own: seventy models in `stream/`, each built from lit shapes and
+its own: seventy-seven models in `stream/`, each built from lit shapes and
 fused into one smooth vinyl skin, with an emissive
 shader so it glows at night and a light inside that falls on the ground
 around it. They are real props: they cast shadows, take the game's

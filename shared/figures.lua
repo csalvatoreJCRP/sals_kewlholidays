@@ -515,6 +515,70 @@ local function bow()
     }
 end
 
+-- ---- The nativity (1.8.0) ----
+
+local function shifted(stroke, dx, dy)
+    for i, p in ipairs(stroke) do stroke[i] = { p[1] + dx, p[2] + dy } end
+    return stroke
+end
+
+local function nativityFig()
+    return {
+        shifted(star(4, 0.2, 0.07), 0, 0.8),                                              -- the star
+        { { -0.98, 0.12 }, { 0, 0.55 }, { 0.98, 0.12 } },                                 -- the roof
+        { { -0.84, 0.19 }, { -0.84, -1.0 } }, { { 0.84, 0.19 }, { 0.84, -1.0 } },         -- posts
+        circle(0.09, 10, -0.42, -0.3),                                                    -- Mary, kneeling
+        { { -0.34, -0.4 }, { -0.2, -1.0 }, { -0.68, -1.0 }, { -0.5, -0.4 } },
+        circle(0.09, 10, 0.42, 0.0),                                                      -- Joseph, standing
+        { { 0.33, -0.11 }, { 0.24, -1.0 }, { 0.6, -1.0 }, { 0.51, -0.11 } },
+        { { 0.7, 0.15 }, { 0.7, -1.0 } },                                                 -- his staff
+        { { -0.14, -1.0 }, { 0.12, -0.72 } }, { { 0.12, -1.0 }, { -0.14, -0.72 } },       -- the manger
+        { { -0.18, -0.72 }, { 0.16, -0.72 } },
+        circle(0.05, 8, -0.02, -0.63),                                                    -- the baby
+    }
+end
+
+local function wiseMenFig()
+    local s = {}
+    for i, x in ipairs({ -0.64, 0.0, 0.64 }) do
+        local up = (i == 2) and 0.1 or 0.0
+        s[#s + 1] = { { x - 0.11, 0.6 + up }, { x - 0.11, 0.8 + up }, { x - 0.055, 0.68 + up }, { x, 0.85 + up }, { x + 0.055, 0.68 + up }, { x + 0.11, 0.8 + up }, { x + 0.11, 0.6 + up } }   -- crown
+        s[#s + 1] = circle(0.11, 10, x, 0.46 + up)
+        s[#s + 1] = { { x - 0.1, 0.33 + up }, { x - 0.27, -1.0 }, { x + 0.27, -1.0 }, { x + 0.1, 0.33 + up } }   -- robe
+        s[#s + 1] = { { x - 0.07, 0.0 }, { x + 0.07, 0.0 }, { x + 0.07, -0.14 }, { x - 0.07, -0.14 }, { x - 0.07, 0.0 } }   -- the gift
+    end
+    return s
+end
+
+local function mangerFig()
+    return {
+        shifted(star(4, 0.3, 0.09), 0, 0.68),
+        { { 0, 0.3 }, { 0, 0.02 } }, { { -0.2, 0.36 }, { -0.42, 0.1 } }, { { 0.2, 0.36 }, { 0.42, 0.1 } },   -- its rays
+        { { -0.55, -1.0 }, { 0.5, -0.4 } }, { { 0.55, -1.0 }, { -0.5, -0.4 } },                             -- crossed legs
+        { { -0.75, -0.4 }, { 0.75, -0.4 } },                                                                -- the trough
+        { { -0.7, -0.4 }, { -0.6, -0.22 } }, { { 0.7, -0.4 }, { 0.6, -0.22 } },                             -- straw at the ends
+        circle(0.13, 12, -0.25, -0.2),                                                                      -- the baby
+        { { -0.12, -0.24 }, { 0.2, -0.1 }, { 0.45, -0.22 }, { 0.42, -0.4 } },
+    }
+end
+
+local function camelFig()
+    return { {
+        { -0.95, 0.55 }, { -0.8, 0.7 }, { -0.62, 0.68 }, { -0.55, 0.2 }, { -0.35, 0.1 }, { -0.15, 0.55 }, { 0.1, 0.6 }, { 0.3, 0.15 },
+        { 0.55, 0.1 }, { 0.62, -0.3 }, { 0.58, -1.0 }, { 0.45, -1.0 }, { 0.42, -0.35 }, { -0.2, -0.35 }, { -0.25, -1.0 }, { -0.38, -1.0 },
+        { -0.4, -0.3 }, { -0.6, -0.05 }, { -0.72, 0.42 }, { -0.92, 0.42 }, { -0.95, 0.55 },
+    }, { { 0.55, 0.1 }, { 0.72, -0.2 } } }                                                                  -- and its tail
+end
+
+local function bethlehemStar()
+    return {
+        { { 0, 1.0 }, { 0.09, 0.5 }, { 0.5, 0.4 }, { 0.09, 0.3 }, { 0, -0.3 }, { -0.09, 0.3 }, { -0.5, 0.4 }, { -0.09, 0.5 }, { 0, 1.0 } },
+        { { -0.22, 0.62 }, { -0.36, 0.76 } }, { { 0.22, 0.62 }, { 0.36, 0.76 } },
+        { { -0.2, 0.18 }, { -0.42, -0.4 } }, { { 0.2, 0.18 }, { 0.42, -0.4 } },                             -- the light coming down
+        { { -0.1, -0.45 }, { -0.2, -1.0 } }, { { 0.1, -0.45 }, { 0.2, -1.0 } },
+    }
+end
+
 -- Digits, for "2027" over a door or an age on a birthday wall: hang
 -- them one at a time and the align tool spaces the row.
 local DIGITS = {
@@ -581,6 +645,12 @@ Figures.List = {
     { name = 'acorn',      label = 'Acorn',        size = 1.0, holidays = { 'thanksgiving' },     strokes = acornFig() },
     { name = 'balloon',    label = 'Balloon',      size = 1.2, holidays = { 'party', 'newyear' }, strokes = balloon() },
     { name = 'note',       label = 'Music note',   size = 1.2, holidays = { 'party' },            strokes = musicNote() },
+    -- 1.8.0: the nativity
+    { name = 'nativity',   label = 'Nativity',     size = 2.0, holidays = { 'christmas' },        strokes = nativityFig() },
+    { name = 'wise_men',   label = 'Three wise men', size = 1.6, holidays = { 'christmas' },      strokes = wiseMenFig() },
+    { name = 'manger',     label = 'Manger and star', size = 1.4, holidays = { 'christmas' },     strokes = mangerFig() },
+    { name = 'camel',      label = 'Camel',        size = 1.4, holidays = { 'christmas' },        strokes = camelFig() },
+    { name = 'star_bethlehem', label = 'Star of Bethlehem', size = 1.6, holidays = { 'christmas' }, strokes = bethlehemStar() },
     -- 0.3.0
     { name = 'cross',      label = 'Cross',        size = 1.2, holidays = { 'funeral', 'memorialday', 'easter' }, strokes = { { { 0, 1 }, { 0, -1 } }, { { -0.6, 0.45 }, { 0.6, 0.45 } } } },
     { name = 'dove',       label = 'Dove',         size = 1.0, holidays = { 'funeral', 'wedding', 'easter' }, strokes = {

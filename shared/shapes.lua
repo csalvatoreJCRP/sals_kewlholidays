@@ -223,6 +223,47 @@ local function starBethlehem()
     return norm(t)
 end
 
+-- A nativity in lights: the stable, Mary, Joseph and the manger as lit
+-- outlines, the kind that stands on a lawn in rope light on a wire
+-- frame, with a gold star over the ridge.
+local function litNativity()
+    local t = {}
+    local WARM, BLUE, GOLD = { 255, 236, 200 }, { 170, 205, 255 }, { 255, 215, 110 }
+    local function seg(x0, z0, x1, z1, c, y, r)
+        local n = math.max(1, math.floor(math.sqrt((x1 - x0) ^ 2 + (z1 - z0) ^ 2) / 0.085 + 0.5))
+        for i = 0, n do
+            local u = i / n
+            t[#t + 1] = sphere(x0 + (x1 - x0) * u, y or 0, z0 + (z1 - z0) * u, r or 0.03, c, { a = 255, lit = true })
+        end
+    end
+    local function ring(cx, cz, rad, n, c, y)
+        for i = 0, n - 1 do
+            local a = i * 2 * math.pi / n
+            t[#t + 1] = sphere(cx + math.cos(a) * rad, y or 0, cz + math.sin(a) * rad, 0.028, c, { a = 255, lit = true })
+        end
+    end
+    -- the stable: two posts and a pitched roof
+    seg(-0.92, 0.04, -0.92, 1.0, WARM, -0.1) seg(0.92, 0.04, 0.92, 1.0, WARM, -0.1)
+    seg(-1.04, 0.95, 0, 1.42, WARM, -0.1) seg(1.04, 0.95, 0, 1.42, WARM, -0.1)
+    -- the star over the ridge
+    t[#t + 1] = P(0, -0.1, 1.72, 0.045, 0.04, 0.26, GOLD, { a = 255, lit = true })
+    t[#t + 1] = P(0, -0.1, 1.72, 0.2, 0.04, 0.045, GOLD, { a = 255, lit = true })
+    t[#t + 1] = P(0, -0.1, 1.72, 0.1, 0.04, 0.1, GOLD, { a = 255, lit = true, rot = { 0, 45, 0 } })
+    -- Mary, kneeling, in blue
+    ring(-0.5, 0.66, 0.085, 7, BLUE)
+    seg(-0.42, 0.56, -0.26, 0.05, BLUE) seg(-0.58, 0.56, -0.8, 0.05, BLUE) seg(-0.7, 0.05, -0.36, 0.05, BLUE)
+    seg(-0.44, 0.44, -0.3, 0.38, BLUE, 0.03)
+    -- Joseph, standing, with his staff
+    ring(0.48, 0.9, 0.09, 7, WARM)
+    seg(0.38, 0.78, 0.3, 0.05, WARM) seg(0.58, 0.78, 0.66, 0.05, WARM) seg(0.39, 0.05, 0.57, 0.05, WARM)
+    seg(0.78, 0.05, 0.78, 1.04, WARM, 0.03)
+    -- the manger and the baby
+    seg(-0.14, 0.05, 0.12, 0.3, WARM, 0.12) seg(0.12, 0.05, -0.14, 0.3, WARM, 0.12) seg(-0.2, 0.32, 0.18, 0.32, WARM, 0.12)
+    ring(-0.08, 0.42, 0.05, 5, GOLD, 0.12)
+    seg(0.0, 0.4, 0.14, 0.38, GOLD, 0.12)
+    return norm(t)
+end
+
 local function windowCandle()
     local t = {}
     cat(t,
@@ -445,6 +486,8 @@ Shapes.List = {
       desc = 'A standing deer in white lights, antlers up. Two or three make a herd.' },
     { name = 'starpole',    kind = 'yard', label = 'Star of Bethlehem',          size = 2.6, holidays = { 'christmas' },            parts = starBethlehem(), light = { z = 0.85, color = { 255, 220, 120 } },
       desc = 'A gold four-pointed star with a tail, on a tall pole.' },
+    { name = 'litnativity', kind = 'yard', label = 'Nativity in lights',         size = 2.4, holidays = { 'christmas' },            parts = litNativity(), light = { z = 0.3, color = { 255, 225, 170 } },
+      desc = 'The stable, Mary, Joseph and the manger outlined in lights under a gold star. Page Up and Page Down take it from a porch piece to a church lawn.' },
     { name = 'ornaments',   kind = 'yard', label = 'Lit ornaments',              size = 1.2, holidays = { 'christmas' },            parts = litOrnaments(), light = { z = 0.4, color = { 255, 200, 160 } },
       desc = 'Three big ornaments, red, blue and gold, lit from inside. Lawns and planters.' },
     { name = 'orbs',        kind = 'yard', label = 'Lit orbs',                   size = 0.9, holidays = { 'christmas', 'newyear', 'wedding', 'party' }, parts = litOrbs(), light = { z = 0.3, color = { 255, 240, 210 } },

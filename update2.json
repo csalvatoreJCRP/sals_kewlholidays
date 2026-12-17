@@ -1,21 +1,26 @@
 {
-  "version": "1.7.2",
+  "version": "1.8.0",
   "published": "2026-12-16",
   "changelog": [
-    "**A fire truck appeared on top of a newly placed fire sleigh.** Where a hose script runs (Fusion Fire Hose, z_hose, Smart Hose), a parked fire sleigh stands on a hidden fire truck. That truck was made at the sleigh and left visible and solid for about two and a half seconds while it settled, so it showed up full size and landed on anyone standing there. It is now made out of sight under the ground and moved into place only once it is already see-through and bumps into nothing.",
-    "**A golf cart appeared in a sleigh when a ride started.** The hidden cart a ridden sleigh sits on was made at the sleigh, so it could be seen for a moment and dropped onto whoever stood there. It is made out of sight the same way now, and set down on its wheels instead of dropped.",
-    "No config or data changes. Restart `sals_kewlholidays` after updating."
+    "**Nativity statues.** A realistic set, in a new **Statues** section of the Inflatables tab under Christmas: a timber stable with Mary, Joseph, the child in the manger, a sheep, a lantern and a star on the ridge; the Holy Family without the stable; the three wise men; a shepherd with his sheep; an angel; a camel; an ox and a donkey. They are painted statues with real proportions, life-size at their middle height, lit by the sun like any prop and by a lamp of their own at night. They are solid, and you can walk into the stable.",
+    "**Nativity blow-ups.** The same seven as lawn inflatables, lit from inside: nativity scene, Holy Family, three wise men, shepherd and sheep, angel, camel, ox and donkey.",
+    "**Every nativity model comes in three sizes.** Its card lists them (the stable: 2.0 / 3.4 / 4.8 m). While placing one, Page Up and Page Down, or the tray's + and -, step through the sizes, the way they size a wreath. A prop cannot be scaled in the game, so each size is a model of its own.",
+    "**Nativity in lights.** A lit yard piece: the stable, Mary, Joseph and the manger outlined in lights under a gold star. It is drawn in game, so it takes any height from 0.4 to 8 m.",
+    "**Five rope-light figures** for walls: Nativity, Three wise men, Manger and star, Camel, Star of Bethlehem.",
+    "**A light that never came on.** The lamp inside an inflatable was built to be on for no hours of the day. The new nativity models have theirs on around the clock. The seventy earlier inflatables are unchanged in this release and still glow through their skin only.",
+    "No config or data changes. The download grows by about 32 MB of models.",
+    "This update adds streamed model files. Restart the server, or restart `sals_kewlholidays` and have players reconnect, so everyone loads them."
   ],
   "files": [
     {
       "path": ".fxap",
       "size": 185,
-      "crc32": "48ac7088"
+      "crc32": "80b4d649"
     },
     {
       "path": "CHANGELOG.md",
-      "size": 68040,
-      "crc32": "1a4c5c56"
+      "size": 68682,
+      "crc32": "79b74091"
     },
     {
       "path": "LICENSE",
@@ -24,13 +29,13 @@
     },
     {
       "path": "README.md",
-      "size": 55909,
-      "crc32": "ccebbfcb"
+      "size": 55429,
+      "crc32": "e5cb132e"
     },
     {
       "path": "fxmanifest.lua",
-      "size": 7196,
-      "crc32": "07a1822c"
+      "size": 7311,
+      "crc32": "8f49ebae"
     },
     {
       "path": "audio/amazing_grace.ogg",
@@ -275,67 +280,67 @@
     {
       "path": "client/balldrop.lua",
       "size": 11998,
-      "crc32": "1a9b09f7"
+      "crc32": "e7248928"
     },
     {
       "path": "client/fireworks.lua",
       "size": 34516,
-      "crc32": "e86c9540"
+      "crc32": "fce08422"
     },
     {
       "path": "client/floats.lua",
       "size": 15122,
-      "crc32": "7e50ab34"
+      "crc32": "c8b5dc09"
     },
     {
       "path": "client/framework.lua",
       "size": 2659,
-      "crc32": "ea2c1320"
+      "crc32": "3d6f68ae"
     },
     {
       "path": "client/lights.lua",
       "size": 22247,
-      "crc32": "7e3918bc"
+      "crc32": "b4214c1d"
     },
     {
       "path": "client/main.lua",
       "size": 11691,
-      "crc32": "5ce1893b"
+      "crc32": "7fb62c17"
     },
     {
       "path": "client/placer.lua",
-      "size": 49784,
-      "crc32": "e250479f"
+      "size": 50993,
+      "crc32": "c09bab6e"
     },
     {
       "path": "client/shapes.lua",
       "size": 10023,
-      "crc32": "77295181"
+      "crc32": "58411e1b"
     },
     {
       "path": "client/show.lua",
       "size": 4842,
-      "crc32": "af9a39ef"
+      "crc32": "58ecde55"
     },
     {
       "path": "client/sleigh.lua",
       "size": 28886,
-      "crc32": "967953bb"
+      "crc32": "437a1cf1"
     },
     {
       "path": "client/spotlights.lua",
       "size": 21461,
-      "crc32": "4095e0a7"
+      "crc32": "5cbc4288"
     },
     {
       "path": "client/thumbs.lua",
       "size": 4228,
-      "crc32": "92824849"
+      "crc32": "3fcc1e8d"
     },
     {
       "path": "client/ui.lua",
-      "size": 49345,
-      "crc32": "d36ef324"
+      "size": 49640,
+      "crc32": "5bc4c361"
     },
     {
       "path": "html/bulb.png",
@@ -354,8 +359,8 @@
     },
     {
       "path": "html/script.js",
-      "size": 144785,
-      "crc32": "716174bd"
+      "size": 143276,
+      "crc32": "d78f428e"
     },
     {
       "path": "html/style.css",
@@ -833,6 +838,21 @@
       "crc32": "4f82387c"
     },
     {
+      "path": "html/thumbs/sk_infl_angel_16.jpg",
+      "size": 7033,
+      "crc32": "42f0c448"
+    },
+    {
+      "path": "html/thumbs/sk_infl_angel_24.jpg",
+      "size": 7033,
+      "crc32": "42f0c448"
+    },
+    {
+      "path": "html/thumbs/sk_infl_angel_34.jpg",
+      "size": 7033,
+      "crc32": "42f0c448"
+    },
+    {
       "path": "html/thumbs/sk_infl_arch_balloon_26.jpg",
       "size": 9564,
       "crc32": "3280e1d9"
@@ -901,6 +921,21 @@
       "path": "html/thumbs/sk_infl_cake_20.jpg",
       "size": 8250,
       "crc32": "c3986571"
+    },
+    {
+      "path": "html/thumbs/sk_infl_camel_16.jpg",
+      "size": 6320,
+      "crc32": "8aaed9ca"
+    },
+    {
+      "path": "html/thumbs/sk_infl_camel_24.jpg",
+      "size": 6320,
+      "crc32": "8aaed9ca"
+    },
+    {
+      "path": "html/thumbs/sk_infl_camel_32.jpg",
+      "size": 6320,
+      "crc32": "8aaed9ca"
     },
     {
       "path": "html/thumbs/sk_infl_candycane_28.jpg",
@@ -1008,6 +1043,21 @@
       "crc32": "ef3de6d9"
     },
     {
+      "path": "html/thumbs/sk_infl_holyfamily_14.jpg",
+      "size": 7935,
+      "crc32": "86bd6c91"
+    },
+    {
+      "path": "html/thumbs/sk_infl_holyfamily_20.jpg",
+      "size": 7935,
+      "crc32": "86bd6c91"
+    },
+    {
+      "path": "html/thumbs/sk_infl_holyfamily_28.jpg",
+      "size": 7935,
+      "crc32": "86bd6c91"
+    },
+    {
       "path": "html/thumbs/sk_infl_jackolantern_20.jpg",
       "size": 9561,
       "crc32": "ea90af32"
@@ -1041,6 +1091,21 @@
       "path": "html/thumbs/sk_infl_mrsclaus_24.jpg",
       "size": 8022,
       "crc32": "7b5d8b5e"
+    },
+    {
+      "path": "html/thumbs/sk_infl_nativity_22.jpg",
+      "size": 8960,
+      "crc32": "bc8055b3"
+    },
+    {
+      "path": "html/thumbs/sk_infl_nativity_32.jpg",
+      "size": 8960,
+      "crc32": "bc8055b3"
+    },
+    {
+      "path": "html/thumbs/sk_infl_nativity_44.jpg",
+      "size": 8960,
+      "crc32": "bc8055b3"
     },
     {
       "path": "html/thumbs/sk_infl_nutcracker_28.jpg",
@@ -1113,6 +1178,21 @@
       "crc32": "c7fc0da6"
     },
     {
+      "path": "html/thumbs/sk_infl_shepherd_16.jpg",
+      "size": 7404,
+      "crc32": "5ccd846c"
+    },
+    {
+      "path": "html/thumbs/sk_infl_shepherd_22.jpg",
+      "size": 7404,
+      "crc32": "5ccd846c"
+    },
+    {
+      "path": "html/thumbs/sk_infl_shepherd_30.jpg",
+      "size": 7404,
+      "crc32": "5ccd846c"
+    },
+    {
       "path": "html/thumbs/sk_infl_snowfamily_24.jpg",
       "size": 8996,
       "crc32": "bde952a7"
@@ -1131,6 +1211,21 @@
       "path": "html/thumbs/sk_infl_spider_16.jpg",
       "size": 4353,
       "crc32": "9b169289"
+    },
+    {
+      "path": "html/thumbs/sk_infl_stableanimals_10.jpg",
+      "size": 5516,
+      "crc32": "f25241fa"
+    },
+    {
+      "path": "html/thumbs/sk_infl_stableanimals_14.jpg",
+      "size": 5516,
+      "crc32": "f25241fa"
+    },
+    {
+      "path": "html/thumbs/sk_infl_stableanimals_20.jpg",
+      "size": 5516,
+      "crc32": "f25241fa"
     },
     {
       "path": "html/thumbs/sk_infl_star_22.jpg",
@@ -1168,6 +1263,21 @@
       "crc32": "390dda0b"
     },
     {
+      "path": "html/thumbs/sk_infl_wisemen_16.jpg",
+      "size": 9422,
+      "crc32": "69ed2a2e"
+    },
+    {
+      "path": "html/thumbs/sk_infl_wisemen_22.jpg",
+      "size": 9422,
+      "crc32": "69ed2a2e"
+    },
+    {
+      "path": "html/thumbs/sk_infl_wisemen_30.jpg",
+      "size": 9422,
+      "crc32": "69ed2a2e"
+    },
+    {
       "path": "html/thumbs/sk_infl_witch_26.jpg",
       "size": 6839,
       "crc32": "8b1ae5d6"
@@ -1176,6 +1286,111 @@
       "path": "html/thumbs/sk_infl_worker_24.jpg",
       "size": 9737,
       "crc32": "1c911fd9"
+    },
+    {
+      "path": "html/thumbs/sk_nat_angel_13.jpg",
+      "size": 5666,
+      "crc32": "1ba8e649"
+    },
+    {
+      "path": "html/thumbs/sk_nat_angel_22.jpg",
+      "size": 5666,
+      "crc32": "1ba8e649"
+    },
+    {
+      "path": "html/thumbs/sk_nat_angel_31.jpg",
+      "size": 5666,
+      "crc32": "1ba8e649"
+    },
+    {
+      "path": "html/thumbs/sk_nat_animals_16.jpg",
+      "size": 4825,
+      "crc32": "b0f6f000"
+    },
+    {
+      "path": "html/thumbs/sk_nat_animals_22.jpg",
+      "size": 4825,
+      "crc32": "b0f6f000"
+    },
+    {
+      "path": "html/thumbs/sk_nat_animals_9.jpg",
+      "size": 4825,
+      "crc32": "b0f6f000"
+    },
+    {
+      "path": "html/thumbs/sk_nat_camel_13.jpg",
+      "size": 5929,
+      "crc32": "2b9db640"
+    },
+    {
+      "path": "html/thumbs/sk_nat_camel_23.jpg",
+      "size": 5929,
+      "crc32": "2b9db640"
+    },
+    {
+      "path": "html/thumbs/sk_nat_camel_33.jpg",
+      "size": 5929,
+      "crc32": "2b9db640"
+    },
+    {
+      "path": "html/thumbs/sk_nat_family_11.jpg",
+      "size": 7146,
+      "crc32": "9504ac3e"
+    },
+    {
+      "path": "html/thumbs/sk_nat_family_19.jpg",
+      "size": 7146,
+      "crc32": "9504ac3e"
+    },
+    {
+      "path": "html/thumbs/sk_nat_family_27.jpg",
+      "size": 7146,
+      "crc32": "9504ac3e"
+    },
+    {
+      "path": "html/thumbs/sk_nat_kings_11.jpg",
+      "size": 9410,
+      "crc32": "ee441c9a"
+    },
+    {
+      "path": "html/thumbs/sk_nat_kings_19.jpg",
+      "size": 9410,
+      "crc32": "ee441c9a"
+    },
+    {
+      "path": "html/thumbs/sk_nat_kings_27.jpg",
+      "size": 9410,
+      "crc32": "ee441c9a"
+    },
+    {
+      "path": "html/thumbs/sk_nat_shepherd_12.jpg",
+      "size": 6495,
+      "crc32": "8cd1d9d4"
+    },
+    {
+      "path": "html/thumbs/sk_nat_shepherd_21.jpg",
+      "size": 6495,
+      "crc32": "8cd1d9d4"
+    },
+    {
+      "path": "html/thumbs/sk_nat_shepherd_29.jpg",
+      "size": 6495,
+      "crc32": "8cd1d9d4"
+    },
+    {
+      "path": "html/thumbs/sk_nat_stable_20.jpg",
+      "size": 9238,
+      "crc32": "62393684"
+    },
+    {
+      "path": "html/thumbs/sk_nat_stable_34.jpg",
+      "size": 9238,
+      "crc32": "62393684"
+    },
+    {
+      "path": "html/thumbs/sk_nat_stable_48.jpg",
+      "size": 9238,
+      "crc32": "62393684"
     },
     {
       "path": "html/thumbs/sk_santa_sleigh.jpg",
@@ -1264,8 +1479,8 @@
     },
     {
       "path": "locales/en.lua",
-      "size": 71190,
-      "crc32": "807fbf08"
+      "size": 70568,
+      "crc32": "9e8123ec"
     },
     {
       "path": "locales/init.lua",
@@ -1275,7 +1490,7 @@
     {
       "path": "server/floats.lua",
       "size": 17129,
-      "crc32": "4d4a7e7a"
+      "crc32": "4cc81060"
     },
     {
       "path": "server/framework.lua",
@@ -1290,27 +1505,27 @@
     {
       "path": "server/main.lua",
       "size": 40331,
-      "crc32": "cf46bc1b"
+      "crc32": "2bd0f484"
     },
     {
       "path": "server/ratelimit.lua",
       "size": 1205,
-      "crc32": "3f7ae418"
+      "crc32": "027018e7"
     },
     {
       "path": "server/sleigh.lua",
       "size": 15416,
-      "crc32": "74fb8c3d"
+      "crc32": "3301dd73"
     },
     {
       "path": "server/store.lua",
-      "size": 21817,
-      "crc32": "96dbe1e1"
+      "size": 21839,
+      "crc32": "c4b52692"
     },
     {
       "path": "server/update.lua",
       "size": 10013,
-      "crc32": "eac679d9"
+      "crc32": "9059d120"
     },
     {
       "path": "shared/defaults.lua",
@@ -1319,8 +1534,8 @@
     },
     {
       "path": "shared/figures.lua",
-      "size": 33792,
-      "crc32": "2d3fbaac"
+      "size": 38186,
+      "crc32": "67aebd65"
     },
     {
       "path": "shared/fireworks.lua",
@@ -1334,23 +1549,23 @@
     },
     {
       "path": "shared/holidays.lua",
-      "size": 48988,
-      "crc32": "b50820c8"
+      "size": 48358,
+      "crc32": "2f87dc21"
     },
     {
       "path": "shared/inflatable_models.lua",
-      "size": 14907,
-      "crc32": "1cd10338"
+      "size": 26662,
+      "crc32": "4793b5e5"
     },
     {
       "path": "shared/settings.lua",
       "size": 2993,
-      "crc32": "3c1d437f"
+      "crc32": "5612210c"
     },
     {
       "path": "shared/shapes.lua",
-      "size": 33266,
-      "crc32": "70f42a18"
+      "size": 35758,
+      "crc32": "ac6c302f"
     },
     {
       "path": "shared/sleigh.lua",
@@ -1365,447 +1580,552 @@
     {
       "path": "shared/util.lua",
       "size": 4938,
-      "crc32": "79fea1d7"
+      "crc32": "4f374118"
     },
     {
       "path": "stream/sk_ems_ambulance.ydr",
-      "size": 1160940,
-      "crc32": "776972dd"
+      "size": 1160861,
+      "crc32": "27629ef3"
     },
     {
       "path": "stream/sk_ems_ambulance_black.ydr",
-      "size": 1144752,
-      "crc32": "f2a30b9d"
+      "size": 1144737,
+      "crc32": "3afa6f03"
     },
     {
       "path": "stream/sk_ems_ambulance_blue.ydr",
-      "size": 1145232,
-      "crc32": "397d0f60"
+      "size": 1145234,
+      "crc32": "78aea941"
     },
     {
       "path": "stream/sk_ems_ambulance_green.ydr",
-      "size": 1151748,
-      "crc32": "e48852fd"
+      "size": 1151772,
+      "crc32": "fa82057d"
     },
     {
       "path": "stream/sk_ems_ambulance_orange.ydr",
-      "size": 1141419,
-      "crc32": "4a0cd28d"
+      "size": 1141455,
+      "crc32": "8c74a735"
     },
     {
       "path": "stream/sk_ems_ambulance_pink.ydr",
-      "size": 1153522,
-      "crc32": "d9bb1a76"
+      "size": 1153460,
+      "crc32": "829bc165"
     },
     {
       "path": "stream/sk_ems_ambulance_red.ydr",
-      "size": 1143493,
-      "crc32": "8254974d"
+      "size": 1143539,
+      "crc32": "39be4ebf"
     },
     {
       "path": "stream/sk_ems_ambulance_yellow.ydr",
-      "size": 1137821,
-      "crc32": "e31b60a9"
+      "size": 1137839,
+      "crc32": "5da27cce"
     },
     {
       "path": "stream/sk_ems_sleigh.ydr",
-      "size": 954482,
-      "crc32": "611815d2"
+      "size": 954556,
+      "crc32": "2bb8cfe6"
     },
     {
       "path": "stream/sk_ems_sleigh_black.ydr",
-      "size": 946327,
-      "crc32": "170688df"
+      "size": 946349,
+      "crc32": "690e74be"
     },
     {
       "path": "stream/sk_ems_sleigh_blue.ydr",
-      "size": 949442,
-      "crc32": "5853dc8f"
+      "size": 949412,
+      "crc32": "22c91164"
     },
     {
       "path": "stream/sk_ems_sleigh_green.ydr",
-      "size": 950943,
-      "crc32": "5a49235c"
+      "size": 950948,
+      "crc32": "ce7cdef4"
     },
     {
       "path": "stream/sk_ems_sleigh_orange.ydr",
-      "size": 948972,
-      "crc32": "dd709257"
+      "size": 948938,
+      "crc32": "c23c0df0"
     },
     {
       "path": "stream/sk_ems_sleigh_pink.ydr",
-      "size": 951073,
-      "crc32": "f883fc05"
+      "size": 951064,
+      "crc32": "678a66d4"
     },
     {
       "path": "stream/sk_ems_sleigh_red.ydr",
-      "size": 949131,
-      "crc32": "adc56aad"
+      "size": 949120,
+      "crc32": "c57bf9b8"
     },
     {
       "path": "stream/sk_ems_sleigh_yellow.ydr",
-      "size": 945040,
-      "crc32": "8f369659"
+      "size": 945021,
+      "crc32": "bae56fd4"
     },
     {
       "path": "stream/sk_fire_engine.ydr",
-      "size": 828203,
-      "crc32": "e317583a"
+      "size": 828183,
+      "crc32": "45059c63"
     },
     {
       "path": "stream/sk_fire_sleigh.ydr",
-      "size": 1131724,
-      "crc32": "98bde4ae"
+      "size": 1131696,
+      "crc32": "d957e747"
     },
     {
       "path": "stream/sk_infl_acorn_16.ydr",
-      "size": 266438,
-      "crc32": "b2435c81"
+      "size": 266430,
+      "crc32": "65a6aa0d"
+    },
+    {
+      "path": "stream/sk_infl_angel_16.ydr",
+      "size": 761945,
+      "crc32": "30f90cda"
+    },
+    {
+      "path": "stream/sk_infl_angel_24.ydr",
+      "size": 762036,
+      "crc32": "ec97b742"
+    },
+    {
+      "path": "stream/sk_infl_angel_34.ydr",
+      "size": 762133,
+      "crc32": "25110c9f"
     },
     {
       "path": "stream/sk_infl_arch_balloon_26.ydr",
-      "size": 1168741,
-      "crc32": "a0300b47"
+      "size": 1168702,
+      "crc32": "feba5b6b"
     },
     {
       "path": "stream/sk_infl_arch_candy_26.ydr",
       "size": 763033,
-      "crc32": "3cdbc3ab"
+      "crc32": "847470b3"
     },
     {
       "path": "stream/sk_infl_arch_fireworks_26.ydr",
-      "size": 784990,
-      "crc32": "edc07fc6"
+      "size": 784998,
+      "crc32": "d27f2079"
     },
     {
       "path": "stream/sk_infl_arch_holidays_26.ydr",
-      "size": 991314,
-      "crc32": "08894b40"
+      "size": 991304,
+      "crc32": "81b176d4"
     },
     {
       "path": "stream/sk_infl_arch_kwanzaa_26.ydr",
       "size": 763018,
-      "crc32": "05cd8e2b"
+      "crc32": "bfa5e8f8"
     },
     {
       "path": "stream/sk_infl_arch_rainbow_24.ydr",
-      "size": 3608552,
-      "crc32": "690cbe62"
+      "size": 3608569,
+      "crc32": "3b98ee1c"
     },
     {
       "path": "stream/sk_infl_arch_tophat_28.ydr",
       "size": 739921,
-      "crc32": "005364f5"
+      "crc32": "3bcd79f5"
     },
     {
       "path": "stream/sk_infl_arch_wedding_26.ydr",
       "size": 895860,
-      "crc32": "94311a12"
+      "crc32": "f8fc4ce5"
     },
     {
       "path": "stream/sk_infl_balloons_22.ydr",
       "size": 324108,
-      "crc32": "b815ddf9"
+      "crc32": "7366cf93"
     },
     {
       "path": "stream/sk_infl_bat_16.ydr",
       "size": 317106,
-      "crc32": "133ee181"
+      "crc32": "06571843"
     },
     {
       "path": "stream/sk_infl_blackcat_18.ydr",
-      "size": 666656,
-      "crc32": "852fde82"
+      "size": 666635,
+      "crc32": "f74d5914"
     },
     {
       "path": "stream/sk_infl_bridegroom_24.ydr",
-      "size": 612093,
-      "crc32": "36d013a6"
+      "size": 612090,
+      "crc32": "c387f3b3"
     },
     {
       "path": "stream/sk_infl_bunny_22.ydr",
-      "size": 415131,
-      "crc32": "ca87484b"
+      "size": 415113,
+      "crc32": "11abb9cc"
     },
     {
       "path": "stream/sk_infl_cake_20.ydr",
-      "size": 1017975,
-      "crc32": "6558905b"
+      "size": 1017827,
+      "crc32": "ccb7b657"
+    },
+    {
+      "path": "stream/sk_infl_camel_16.ydr",
+      "size": 491309,
+      "crc32": "a3d3ecfd"
+    },
+    {
+      "path": "stream/sk_infl_camel_24.ydr",
+      "size": 491170,
+      "crc32": "25f8e21c"
+    },
+    {
+      "path": "stream/sk_infl_camel_32.ydr",
+      "size": 491441,
+      "crc32": "978a5bfb"
     },
     {
       "path": "stream/sk_infl_candycane_28.ydr",
-      "size": 638740,
-      "crc32": "0c6bcd12"
+      "size": 638759,
+      "crc32": "94b8f63b"
     },
     {
       "path": "stream/sk_infl_catpumpkin_20.ydr",
-      "size": 495718,
-      "crc32": "0a15029c"
+      "size": 495717,
+      "crc32": "dad11fcc"
     },
     {
       "path": "stream/sk_infl_cauldron_24.ydr",
-      "size": 387497,
-      "crc32": "7bdcad78"
+      "size": 387467,
+      "crc32": "32aad3e3"
     },
     {
       "path": "stream/sk_infl_champagne_30.ydr",
-      "size": 230058,
-      "crc32": "c1127490"
+      "size": 230078,
+      "crc32": "64a17bfe"
     },
     {
       "path": "stream/sk_infl_chick_18.ydr",
-      "size": 282385,
-      "crc32": "4f2aa877"
+      "size": 282394,
+      "crc32": "783be931"
     },
     {
       "path": "stream/sk_infl_cornucopia_14.ydr",
-      "size": 845455,
-      "crc32": "7012a381"
+      "size": 845448,
+      "crc32": "5fb73d0e"
     },
     {
       "path": "stream/sk_infl_cupid_20.ydr",
-      "size": 396972,
-      "crc32": "08769ee8"
+      "size": 396961,
+      "crc32": "911f5ce7"
     },
     {
       "path": "stream/sk_infl_discoball_22.ydr",
-      "size": 637210,
-      "crc32": "0b9139d8"
+      "size": 637211,
+      "crc32": "576a84c6"
     },
     {
       "path": "stream/sk_infl_doves_20.ydr",
-      "size": 385754,
-      "crc32": "48e5204d"
+      "size": 385740,
+      "crc32": "f5cee0a5"
     },
     {
       "path": "stream/sk_infl_dreidel_18.ydr",
-      "size": 248168,
-      "crc32": "6c04f0f1"
+      "size": 248163,
+      "crc32": "86c229b9"
     },
     {
       "path": "stream/sk_infl_eagle_20.ydr",
-      "size": 571011,
-      "crc32": "97f2bdca"
+      "size": 571006,
+      "crc32": "b28d4205"
     },
     {
       "path": "stream/sk_infl_egg_18.ydr",
-      "size": 660763,
-      "crc32": "cf928d69"
+      "size": 660783,
+      "crc32": "6a5ecb9d"
     },
     {
       "path": "stream/sk_infl_elephant_18.ydr",
-      "size": 430459,
-      "crc32": "5d1a1d67"
+      "size": 430472,
+      "crc32": "7ab4ddd5"
     },
     {
       "path": "stream/sk_infl_firecracker_26.ydr",
-      "size": 505684,
-      "crc32": "c1b4b808"
+      "size": 505690,
+      "crc32": "303ff905"
     },
     {
       "path": "stream/sk_infl_gbhouse_22.ydr",
-      "size": 646902,
-      "crc32": "4c59c453"
+      "size": 646917,
+      "crc32": "f8a86168"
     },
     {
       "path": "stream/sk_infl_ghost_24.ydr",
-      "size": 374990,
-      "crc32": "2e38b037"
+      "size": 374975,
+      "crc32": "ececb622"
     },
     {
       "path": "stream/sk_infl_gingerbread_22.ydr",
-      "size": 324960,
-      "crc32": "58d9fbea"
+      "size": 324966,
+      "crc32": "92beb084"
     },
     {
       "path": "stream/sk_infl_graduate_24.ydr",
-      "size": 474085,
-      "crc32": "4ff04242"
+      "size": 474077,
+      "crc32": "cd38c9f8"
     },
     {
       "path": "stream/sk_infl_grill_16.ydr",
-      "size": 313083,
-      "crc32": "728038ff"
+      "size": 313081,
+      "crc32": "35efe7b8"
     },
     {
       "path": "stream/sk_infl_hauntedtree_30.ydr",
-      "size": 1101124,
-      "crc32": "8303770a"
+      "size": 1101131,
+      "crc32": "a37ee7af"
     },
     {
       "path": "stream/sk_infl_heart_20.ydr",
-      "size": 364919,
-      "crc32": "80e9e7de"
+      "size": 364917,
+      "crc32": "7ed52599"
+    },
+    {
+      "path": "stream/sk_infl_holyfamily_14.ydr",
+      "size": 1420014,
+      "crc32": "1e5a3711"
+    },
+    {
+      "path": "stream/sk_infl_holyfamily_20.ydr",
+      "size": 1420210,
+      "crc32": "1b655d3b"
+    },
+    {
+      "path": "stream/sk_infl_holyfamily_28.ydr",
+      "size": 1420109,
+      "crc32": "568afdc4"
     },
     {
       "path": "stream/sk_infl_jackolantern_20.ydr",
-      "size": 425383,
-      "crc32": "3e4656a7"
+      "size": 425386,
+      "crc32": "20fc0915"
     },
     {
       "path": "stream/sk_infl_jester_26.ydr",
       "size": 727374,
-      "crc32": "6be7ac51"
+      "crc32": "0a1b475e"
     },
     {
       "path": "stream/sk_infl_kinara_20.ydr",
-      "size": 310382,
-      "crc32": "a272921b"
+      "size": 310390,
+      "crc32": "8b7f3ce6"
     },
     {
       "path": "stream/sk_infl_leprechaun_24.ydr",
-      "size": 681819,
-      "crc32": "43f6be3c"
+      "size": 681823,
+      "crc32": "5655e0b5"
     },
     {
       "path": "stream/sk_infl_lovebear_22.ydr",
-      "size": 512541,
-      "crc32": "a9810d23"
+      "size": 512537,
+      "crc32": "7825f977"
     },
     {
       "path": "stream/sk_infl_menorah_22.ydr",
-      "size": 308568,
-      "crc32": "282af4c2"
+      "size": 308554,
+      "crc32": "1cbd696f"
     },
     {
       "path": "stream/sk_infl_mrsclaus_24.ydr",
-      "size": 610117,
-      "crc32": "d431b1f0"
+      "size": 610125,
+      "crc32": "98149b56"
+    },
+    {
+      "path": "stream/sk_infl_nativity_22.ydr",
+      "size": 2144114,
+      "crc32": "1617d231"
+    },
+    {
+      "path": "stream/sk_infl_nativity_32.ydr",
+      "size": 2143848,
+      "crc32": "f7c122e8"
+    },
+    {
+      "path": "stream/sk_infl_nativity_44.ydr",
+      "size": 2144113,
+      "crc32": "cb149768"
     },
     {
       "path": "stream/sk_infl_nutcracker_28.ydr",
-      "size": 716095,
-      "crc32": "36a98f26"
+      "size": 716104,
+      "crc32": "f204dbf5"
     },
     {
       "path": "stream/sk_infl_partyhat_20.ydr",
-      "size": 610679,
-      "crc32": "09ca7b7a"
+      "size": 610703,
+      "crc32": "b3592f6b"
     },
     {
       "path": "stream/sk_infl_penguin_20.ydr",
-      "size": 326529,
-      "crc32": "cc8e4940"
+      "size": 326537,
+      "crc32": "f955cc6b"
     },
     {
       "path": "stream/sk_infl_pilgrim_24.ydr",
-      "size": 644787,
-      "crc32": "15ff454a"
+      "size": 644801,
+      "crc32": "02be49cb"
     },
     {
       "path": "stream/sk_infl_polarbear_18.ydr",
-      "size": 405601,
-      "crc32": "1323ec46"
+      "size": 405608,
+      "crc32": "b0b5a8f0"
     },
     {
       "path": "stream/sk_infl_presents_20.ydr",
-      "size": 516461,
-      "crc32": "458a65f4"
+      "size": 516322,
+      "crc32": "45564d05"
     },
     {
       "path": "stream/sk_infl_pumpkin_16.ydr",
-      "size": 262522,
-      "crc32": "8d13eb06"
+      "size": 262512,
+      "crc32": "87bf2046"
     },
     {
       "path": "stream/sk_infl_pumpkinstack_24.ydr",
-      "size": 444392,
-      "crc32": "c6d85772"
+      "size": 444388,
+      "crc32": "b276ca38"
     },
     {
       "path": "stream/sk_infl_reaper_28.ydr",
-      "size": 326897,
-      "crc32": "4e91bd6a"
+      "size": 326892,
+      "crc32": "5dd0543b"
     },
     {
       "path": "stream/sk_infl_reindeer_24.ydr",
-      "size": 385497,
-      "crc32": "6e0200ef"
+      "size": 385515,
+      "crc32": "bfa37b23"
     },
     {
       "path": "stream/sk_infl_santa_26.ydr",
-      "size": 682463,
-      "crc32": "d13a383b"
+      "size": 682457,
+      "crc32": "f4674c8f"
     },
     {
       "path": "stream/sk_infl_santasleigh_22.ydr",
-      "size": 1073348,
-      "crc32": "8b351b27"
+      "size": 1073344,
+      "crc32": "a974064e"
     },
     {
       "path": "stream/sk_infl_scarecrow_26.ydr",
-      "size": 615217,
-      "crc32": "4b84ec47"
+      "size": 615219,
+      "crc32": "46c36e5c"
     },
     {
       "path": "stream/sk_infl_shamrock_20.ydr",
-      "size": 256037,
-      "crc32": "2f13e875"
+      "size": 256026,
+      "crc32": "8d25c8c9"
+    },
+    {
+      "path": "stream/sk_infl_shepherd_16.ydr",
+      "size": 1004176,
+      "crc32": "ee577ddf"
+    },
+    {
+      "path": "stream/sk_infl_shepherd_22.ydr",
+      "size": 1004271,
+      "crc32": "b567fdcc"
+    },
+    {
+      "path": "stream/sk_infl_shepherd_30.ydr",
+      "size": 1004029,
+      "crc32": "1c0ebf50"
     },
     {
       "path": "stream/sk_infl_snowfamily_24.ydr",
-      "size": 625172,
-      "crc32": "fff453f2"
+      "size": 625175,
+      "crc32": "49ee8e6c"
     },
     {
       "path": "stream/sk_infl_snowglobe_24.ydr",
-      "size": 623492,
-      "crc32": "65a4ccfd"
+      "size": 623501,
+      "crc32": "44627523"
     },
     {
       "path": "stream/sk_infl_snowman_24.ydr",
-      "size": 306197,
-      "crc32": "d5984a92"
+      "size": 306225,
+      "crc32": "e4c4cafc"
     },
     {
       "path": "stream/sk_infl_spider_16.ydr",
-      "size": 587441,
-      "crc32": "9990ed6b"
+      "size": 587419,
+      "crc32": "afba6bba"
+    },
+    {
+      "path": "stream/sk_infl_stableanimals_10.ydr",
+      "size": 663015,
+      "crc32": "d75e44bd"
+    },
+    {
+      "path": "stream/sk_infl_stableanimals_14.ydr",
+      "size": 662870,
+      "crc32": "a62f88fe"
+    },
+    {
+      "path": "stream/sk_infl_stableanimals_20.ydr",
+      "size": 662961,
+      "crc32": "cd1c6c83"
     },
     {
       "path": "stream/sk_infl_star_22.ydr",
-      "size": 278238,
-      "crc32": "c6e73786"
+      "size": 278252,
+      "crc32": "f38f431f"
     },
     {
       "path": "stream/sk_infl_toast_20.ydr",
-      "size": 194395,
-      "crc32": "8adbfa35"
+      "size": 194385,
+      "crc32": "c391777d"
     },
     {
       "path": "stream/sk_infl_train_18.ydr",
-      "size": 1034781,
-      "crc32": "bdb193a6"
+      "size": 1034843,
+      "crc32": "bceba3f6"
     },
     {
       "path": "stream/sk_infl_tree_30.ydr",
-      "size": 721083,
-      "crc32": "1d485bf4"
+      "size": 721023,
+      "crc32": "5dd01295"
     },
     {
       "path": "stream/sk_infl_turkey_24.ydr",
       "size": 612701,
-      "crc32": "714cb6c1"
+      "crc32": "6b4f576b"
     },
     {
       "path": "stream/sk_infl_unclesam_22.ydr",
-      "size": 891527,
-      "crc32": "f5a02093"
+      "size": 891094,
+      "crc32": "af4b14d3"
     },
     {
       "path": "stream/sk_infl_weddingcake_20.ydr",
-      "size": 1134661,
-      "crc32": "65b2f84a"
+      "size": 1134507,
+      "crc32": "1a70603e"
+    },
+    {
+      "path": "stream/sk_infl_wisemen_16.ydr",
+      "size": 1804527,
+      "crc32": "34dcae4c"
+    },
+    {
+      "path": "stream/sk_infl_wisemen_22.ydr",
+      "size": 1804553,
+      "crc32": "cf7ae84c"
+    },
+    {
+      "path": "stream/sk_infl_wisemen_30.ydr",
+      "size": 1804373,
+      "crc32": "10224250"
     },
     {
       "path": "stream/sk_infl_witch_26.ydr",
-      "size": 597333,
-      "crc32": "533253ed"
+      "size": 597332,
+      "crc32": "f27f4d84"
     },
     {
       "path": "stream/sk_infl_worker_24.ydr",
-      "size": 850083,
-      "crc32": "20747157"
+      "size": 850089,
+      "crc32": "32bf7154"
     },
     {
       "path": "stream/sk_inflatables.ytyp",
@@ -1813,14 +2133,129 @@
       "crc32": "1fd0fee8"
     },
     {
+      "path": "stream/sk_nat_angel_13.ydr",
+      "size": 1205914,
+      "crc32": "c687586d"
+    },
+    {
+      "path": "stream/sk_nat_angel_22.ydr",
+      "size": 1205638,
+      "crc32": "6e3b1ab3"
+    },
+    {
+      "path": "stream/sk_nat_angel_31.ydr",
+      "size": 1205929,
+      "crc32": "d4039b7c"
+    },
+    {
+      "path": "stream/sk_nat_animals_16.ydr",
+      "size": 1968706,
+      "crc32": "4cb410e0"
+    },
+    {
+      "path": "stream/sk_nat_animals_22.ydr",
+      "size": 1968546,
+      "crc32": "467a0947"
+    },
+    {
+      "path": "stream/sk_nat_animals_9.ydr",
+      "size": 1968727,
+      "crc32": "a43c8bec"
+    },
+    {
+      "path": "stream/sk_nat_camel_13.ydr",
+      "size": 914036,
+      "crc32": "e65ae17c"
+    },
+    {
+      "path": "stream/sk_nat_camel_23.ydr",
+      "size": 914201,
+      "crc32": "5f5c707b"
+    },
+    {
+      "path": "stream/sk_nat_camel_33.ydr",
+      "size": 914074,
+      "crc32": "482f373b"
+    },
+    {
+      "path": "stream/sk_nat_family_11.ydr",
+      "size": 2268924,
+      "crc32": "e0c298a4"
+    },
+    {
+      "path": "stream/sk_nat_family_19.ydr",
+      "size": 2268526,
+      "crc32": "c6e9fafc"
+    },
+    {
+      "path": "stream/sk_nat_family_27.ydr",
+      "size": 2268961,
+      "crc32": "bf73abe2"
+    },
+    {
+      "path": "stream/sk_nat_kings_11.ydr",
+      "size": 3200218,
+      "crc32": "e6380b30"
+    },
+    {
+      "path": "stream/sk_nat_kings_19.ydr",
+      "size": 3200079,
+      "crc32": "10c128bd"
+    },
+    {
+      "path": "stream/sk_nat_kings_27.ydr",
+      "size": 3199635,
+      "crc32": "81c956ac"
+    },
+    {
+      "path": "stream/sk_nat_shepherd_12.ydr",
+      "size": 1733017,
+      "crc32": "7a0b261c"
+    },
+    {
+      "path": "stream/sk_nat_shepherd_21.ydr",
+      "size": 1732946,
+      "crc32": "e499638a"
+    },
+    {
+      "path": "stream/sk_nat_shepherd_29.ydr",
+      "size": 1733338,
+      "crc32": "ff9cbcef"
+    },
+    {
+      "path": "stream/sk_nat_stable_20.ydr",
+      "size": 2836227,
+      "crc32": "b73ab8e4"
+    },
+    {
+      "path": "stream/sk_nat_stable_34.ydr",
+      "size": 2835315,
+      "crc32": "9fa0b9f0"
+    },
+    {
+      "path": "stream/sk_nat_stable_48.ydr",
+      "size": 2838606,
+      "crc32": "89cd7d4c"
+    },
+    {
+      "path": "stream/sk_nativity.ytyp",
+      "size": 1701,
+      "crc32": "f5ce9e9c"
+    },
+    {
+      "path": "stream/sk_nativity_statues.ytyp",
+      "size": 1701,
+      "crc32": "bd7c9641"
+    },
+    {
       "path": "stream/sk_santa_gifts.ydr",
-      "size": 351809,
-      "crc32": "3bfa46af"
+      "size": 351799,
+      "crc32": "05d685a7"
     },
     {
       "path": "stream/sk_santa_sleigh.ydr",
-      "size": 1002160,
-      "crc32": "c8637b5b"
+      "size": 1002188,
+      "crc32": "2ce8cf9e"
     },
     {
       "path": "stream/sk_sleigh.ytyp",

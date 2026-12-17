@@ -511,7 +511,7 @@ for name, h in pairs(Holidays.Catalog) do
     for _, m in ipairs(InflatableModels or {}) do
         for _, hol in ipairs(m.holidays or {}) do
             if hol == name then
-                props[#props + 1] = { model = m.model, label = ('%s (inflatable, %.1f m)'):format(m.label, m.size),
+                props[#props + 1] = { model = m.model, label = (m.statue and '%s (%.1f m)' or '%s (inflatable, %.1f m)'):format(m.label, m.size),
                     desc = m.desc, inflatable = true, shape = m.shape, arch = m.arch == true, far = m.size >= 2.4 }
             end
         end

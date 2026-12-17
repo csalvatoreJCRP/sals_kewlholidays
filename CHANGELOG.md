@@ -1,5 +1,43 @@
 # Changelog
 
+## [1.8.0] - 2026-12-16
+
+### Added
+
+- **Nativity statues.** A realistic set, in a new **Statues** section of the
+  Inflatables tab under Christmas: a timber stable with Mary, Joseph, the
+  child in the manger, a sheep, a lantern and a star on the ridge; the Holy
+  Family without the stable; the three wise men; a shepherd with his sheep;
+  an angel; a camel; an ox and a donkey. They are painted statues with real
+  proportions, life-size at their middle height, lit by the sun like any prop
+  and by a lamp of their own at night. They are solid, and you can walk into
+  the stable.
+- **Nativity blow-ups.** The same seven as lawn inflatables, lit from inside:
+  nativity scene, Holy Family, three wise men, shepherd and sheep, angel,
+  camel, ox and donkey.
+- **Every nativity model comes in three sizes.** Its card lists them (the
+  stable: 2.0 / 3.4 / 4.8 m). While placing one, Page Up and Page Down, or the
+  tray's + and -, step through the sizes, the way they size a wreath. A prop
+  cannot be scaled in the game, so each size is a model of its own.
+- **Nativity in lights.** A lit yard piece: the stable, Mary, Joseph and the
+  manger outlined in lights under a gold star. It is drawn in game, so it takes
+  any height from 0.4 to 8 m.
+- **Five rope-light figures** for walls: Nativity, Three wise men, Manger and
+  star, Camel, Star of Bethlehem.
+
+### Fixed
+
+- **A light that never came on.** The lamp inside an inflatable was built to
+  be on for no hours of the day. The new nativity models have theirs on around
+  the clock. The seventy earlier inflatables are unchanged in this release and
+  still glow through their skin only.
+
+### Update notes
+
+- No config or data changes. The download grows by about 32 MB of models.
+- This update adds streamed model files. Restart the server, or restart
+  `sals_kewlholidays` and have players reconnect, so everyone loads them.
+
 ## [1.7.2] - 2026-12-16
 
 ### Fixed
